@@ -40,9 +40,6 @@ class GeneralController extends IndexController
     public function indexAction()
     {
         $this->view->generalForm = $this->getForm("general");
-        $this->view->listenerForm = $this->getForm("dialogEditCtrldListener");
-        $this->view->upstreamForm = $this->getForm("dialogEditCtrldUpstream");
-        $this->view->policyForm = $this->getForm("dialogEditCtrldPolicy");
         $this->view->pick('OPNsense/Ctrld/general');
     }
 }
