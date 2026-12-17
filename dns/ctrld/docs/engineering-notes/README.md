@@ -5,7 +5,7 @@ one level up — those are for someone *using* the plugin. This folder is for
 the plugin's own author, coming back a year from now and asking "why does
 this code look like this, and what did it cost to learn that?"
 
-Three documents, each answering a different kind of question:
+Four documents, each answering a different kind of question:
 
 - **[architecture-decisions.md](architecture-decisions.md)** — "why did we
   build it this way, and what else did we consider?" One entry per real
@@ -22,6 +22,13 @@ Three documents, each answering a different kind of question:
   debugging sessions, written with the investigative path still in them, not
   just the final answer — the wrong turns are often as instructive as the
   right one.
+- **[ctrld-binary-upgrades.md](ctrld-binary-upgrades.md)** — "what version
+  of `ctrld` is on the router, how do I safely change it, and what did the
+  last upgrade change?" This plugin never installs the binary, so its
+  version is tracked here: the safe-upgrade procedure and post-upgrade
+  health checklist, plus a dated log of every upgrade with what upstream
+  changed that matters to this plugin. Add an entry every time the binary
+  changes.
 
 ## The short version, if you only read one paragraph
 

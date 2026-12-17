@@ -1,1 +1,6 @@
 .DS_Store
+
+# Local-only maintenance script for upgrading the ctrld binary on the
+# production box -- kept out of the public repo at the user's request
+# (dns/ctrld/tools/deploy-dev.sh stays public; this one doesn't).
+dns/ctrld/tools/upgrade-ctrld-binary.sh

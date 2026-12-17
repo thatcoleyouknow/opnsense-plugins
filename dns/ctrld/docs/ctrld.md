@@ -174,7 +174,11 @@ usually means ctrld never actually started.
 - **No FreeBSD port for `ctrld` yet.** It's distributed only as a manual
   binary download from Control-D's GitHub releases. This plugin assumes
   `ctrld` is already installed, the same posture `dns/dnscrypt-proxy` takes
-  toward its own port dependency.
+  toward its own port dependency. Keeping the binary current is therefore
+  your job; see
+  [`engineering-notes/ctrld-binary-upgrades.md`](engineering-notes/ctrld-binary-upgrades.md)
+  for a safe upgrade procedure, a post-upgrade health checklist, and a log
+  of what each upgrade changed.
 - **`ctrld clients list` output parsing.** ctrld has no JSON/API mode for
   client discovery, so `ClientsController::searchAction()` parses its
   human-readable table: a box-drawn ASCII table (`+---+` border lines,

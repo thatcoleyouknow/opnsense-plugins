@@ -387,6 +387,27 @@ no `--dhcp-leasefile` override, plus comparing file mtimes against two
 other candidate paths that turned out to be stale leftovers from a
 previous ISC-dhcp-based setup).
 
+**There is no `ctrld version` subcommand -- it's the `--version` flag.**
+`ctrld version` fails with `unknown command "version" for "ctrld"`.
+Confirmed in ctrld's source: `cmd/cli/cli.go` sets `Version:` on the cobra
+root command, which is what auto-generates `--version`; no subcommand named
+`version` is registered anywhere in `cmd/cli`. Use `ctrld --version`
+(prints e.g. `ctrld version v1.5.13`) in any script or health check.
+
+**ctrld's FreeBSD release tarballs nest the binary.** The asset
+`ctrld_<ver>_freebsd_<arch>.tar.gz` unpacks to
+`dist/ctrld_<ver>_freebsd_<arch>/ctrld`, not a top-level `ctrld`. Anything
+that installs from it should locate the binary (`find ... -name ctrld`)
+rather than assume a path, and should do so *before* stopping the running
+service -- see [ctrld-binary-upgrades.md](ctrld-binary-upgrades.md) for the
+full upgrade procedure and why it's ordered that way.
+
+**Since ctrld 1.5.11, listener and upstream keys must be plain integers.**
+`[listener.01]` and `[listener.main]` fail the start (exit 59) instead of
+sometimes starting and later crashing. The Jinja template's counter-based
+`[listener.N]`/`[upstream.N]` keys are compatible; keep it that way if the
+template is ever restructured (no zero-padding, no names).
+
 ## Browser DNS resolution (client-side)
 
 **A browser has several genuinely independent ways to bypass a network's
